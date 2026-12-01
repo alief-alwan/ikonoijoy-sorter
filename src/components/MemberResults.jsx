@@ -1,6 +1,7 @@
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import html2canvas from "html2canvas";
 import MemberPhoto from "./MemberPhoto";
+import { replaceObjectFitImages } from "../utils/exportImage";
 
 const MEDAL = ["🥇", "🥈", "🥉"];
 
@@ -82,6 +83,7 @@ function MemberResults({ results, userName, onRestart, onSortAgain, onFullRestar
         backgroundColor: "#1a1a2e",
         scale: 2,
         useCORS: true,
+        onclone: replaceObjectFitImages(imageRef.current),
       });
       const link = document.createElement("a");
       link.download = `${userName ? `${userName}s-` : "my-"}top-10-members.png`;
@@ -103,6 +105,7 @@ function MemberResults({ results, userName, onRestart, onSortAgain, onFullRestar
         backgroundColor: "#1a1a2e",
         scale: 2,
         useCORS: true,
+        onclone: replaceObjectFitImages(allImageRef.current),
       });
       const link = document.createElement("a");
       link.download = `${userName ? `${userName}s-` : "my-"}full-member-ranking.png`;
